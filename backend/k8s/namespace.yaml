@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ratha-sarathi
+  labels:
+    app.kubernetes.io/name: ratha-sarathi
+    app.kubernetes.io/part-of: ratha-sarathi
