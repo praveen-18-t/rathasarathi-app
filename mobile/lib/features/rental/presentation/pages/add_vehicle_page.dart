@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../domain/entities/vehicle_entity.dart';
 import '../bloc/rental_bloc.dart';
 import '../bloc/rental_event.dart';
 import '../bloc/rental_state.dart';
@@ -62,12 +63,30 @@ class _AddVehiclePageState extends State<AddVehiclePage> {
         return;
       }
 
-      context.read<RentalBloc>().add(CreateVehicleEvent(
-            type: _selectedType,
+      // Convert string type to VehicleType enum
+      VehicleType vehicleType;
+      switch (_selectedType.toLowerCase()) {
+        case 'bike':
+          vehicleType = VehicleType.bike;
+          break;
+        case 'scooter':
+          vehicleType = VehicleType.scooter;
+          break;
+        case 'car':
+          vehicleType = VehicleType.car;
+          break;
+        default:
+          vehicleType = VehicleType.bike;
+      }
+
+      context.read<RentalBloc>().add(AddVehicleEvent(
+            type: vehicleType,
             model: _modelController.text.trim(),
             pricePerHour: double.parse(_priceController.text.trim()),
             description: _descriptionController.text.trim(),
-            images: _selectedImages,
+            images: _selectedImages.map((xFile) => xFile.path).toList(),
+            features: [],
+            location: '',
           ));
     }
   }
@@ -92,7 +111,7 @@ class _AddVehiclePageState extends State<AddVehiclePage> {
       ),
       body: BlocListener<RentalBloc, RentalState>(
         listener: (context, state) {
-          if (state is VehicleCreatedState) {
+          if (state is VehicleAddedState) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('Vehicle added successfully!'),

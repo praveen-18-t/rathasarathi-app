@@ -37,7 +37,7 @@ class _RentalBookingPageState extends State<RentalBookingPage> {
   double get _insuranceCost =>
       _withInsurance ? _insurancePerHour * _durationHours : 0;
   double get _subtotal => _basePrice + _helmetCost + _insuranceCost;
-  double get _platformFee => _subtotal * AppConfig.platformCommission;
+  double get _platformFee => _subtotal * AppConfig.platformCommissionRate;
   double get _totalPrice => _subtotal + _platformFee;
 
   @override
@@ -464,7 +464,7 @@ class _RentalBookingPageState extends State<RentalBookingPage> {
           ],
           const SizedBox(height: 8),
           _buildPriceRow(
-            'Platform Fee (${(AppConfig.platformCommission * 100).toStringAsFixed(0)}%)',
+            'Platform Fee (${(AppConfig.platformCommissionRate * 100).toStringAsFixed(0)}%)',
             '₹${_platformFee.toStringAsFixed(0)}',
           ),
           const Divider(height: 24),

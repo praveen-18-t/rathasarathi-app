@@ -32,6 +32,9 @@ class AvailableVehiclesLoadedState extends RentalState {
   List<Object?> get props => [vehicles];
 }
 
+/// Alias for AvailableVehiclesLoadedState for simpler usage
+typedef VehiclesLoadedState = AvailableVehiclesLoadedState;
+
 class MyVehiclesLoadedState extends RentalState {
   final List<VehicleEntity> vehicles;
 

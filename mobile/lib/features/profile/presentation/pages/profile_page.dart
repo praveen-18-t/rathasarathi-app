@@ -34,7 +34,7 @@ class ProfilePage extends StatelessWidget {
                 children: [
                   // Profile Header
                   _buildProfileHeader(
-                      context, user.name, user.phone, user.photoUrl),
+                      context, user.name, user.phone, user.profilePhoto),
                   const SizedBox(height: 24),
 
                   // Stats Card

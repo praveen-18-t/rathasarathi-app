@@ -54,7 +54,7 @@ class _VehicleDetailPageState extends State<VehicleDetailPage> {
                             setState(() => _currentImageIndex = index);
                           },
                         ),
-                        items: vehicle.photos.map((photo) {
+                        items: vehicle.images.map((photo) {
                           return CachedNetworkImage(
                             imageUrl: photo,
                             fit: BoxFit.cover,
@@ -101,7 +101,7 @@ class _VehicleDetailPageState extends State<VehicleDetailPage> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: List.generate(
-                            vehicle.photos.length,
+                            vehicle.images.length,
                             (index) => Container(
                               width: 8,
                               height: 8,
@@ -146,7 +146,7 @@ class _VehicleDetailPageState extends State<VehicleDetailPage> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    vehicle.type,
+                                    vehicle.type.name,
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyLarge
@@ -220,7 +220,7 @@ class _VehicleDetailPageState extends State<VehicleDetailPage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      vehicle.ownerName ?? 'Owner',
+                                      vehicle.ownerName,
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium
@@ -234,14 +234,14 @@ class _VehicleDetailPageState extends State<VehicleDetailPage> {
                                         const Icon(Icons.star,
                                             color: Colors.amber, size: 16),
                                         Text(
-                                          ' ${vehicle.rating?.toStringAsFixed(1) ?? "N/A"}',
+                                          ' ${vehicle.rating.toStringAsFixed(1)}',
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall,
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
-                                          '• ${vehicle.totalRentals ?? 0} rentals',
+                                          '• ${vehicle.totalRentals} rentals',
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodySmall
@@ -309,8 +309,7 @@ class _VehicleDetailPageState extends State<VehicleDetailPage> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          vehicle.description ??
-                              'Well-maintained vehicle available for rent. Perfect for daily commute or weekend trips.',
+                          vehicle.description,
                           style:
                               Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: AppColors.textSecondaryLight,

@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -42,9 +45,8 @@ class _SplashPageState extends State<SplashPage>
     await Future.delayed(const Duration(seconds: 2));
 
     final user = FirebaseAuth.instance.currentUser;
+    // ignore: unused_local_variable
     final prefs = await SharedPreferences.getInstance();
-    final hasCompletedOnboarding =
-        prefs.getBool('onboarding_complete') ?? false;
 
     if (!mounted) return;
 
@@ -121,10 +123,16 @@ class _SplashPageState extends State<SplashPage>
                         ),
                       ),
                       const SizedBox(height: 48),
-                      const CircularProgressIndicator(
-                        color: Colors.white,
-                        strokeWidth: 2,
-                      ),
+                      // Platform-adaptive loading indicator
+                      Platform.isIOS
+                          ? const CupertinoActivityIndicator(
+                              color: Colors.white,
+                              radius: 14,
+                            )
+                          : const CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
                     ],
                   ),
                 ),

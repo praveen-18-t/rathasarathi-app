@@ -21,49 +21,45 @@ class _HistoryPageState extends State<HistoryPage>
   final List<RideEntity> _mockRides = [
     RideEntity(
       id: 'r1',
-      passengerId: 'user1',
+      customerId: 'user1',
       riderId: 'rider1',
       riderName: 'Ajay Kumar',
       riderPhone: '+919876543210',
-      riderPhoto:
-          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100',
-      riderRating: 4.8,
       vehicleNumber: 'KA 01 AB 1234',
       vehicleModel: 'Honda Activa',
       pickupAddress: 'Koramangala, Bangalore',
-      pickupLatitude: 12.9352,
-      pickupLongitude: 77.6245,
-      dropAddress: 'Indiranagar, Bangalore',
-      dropLatitude: 12.9784,
-      dropLongitude: 77.6408,
+      pickupLat: 12.9352,
+      pickupLng: 77.6245,
+      destinationAddress: 'Indiranagar, Bangalore',
+      destinationLat: 12.9784,
+      destinationLng: 77.6408,
       distance: 5.2,
-      duration: 18,
-      fare: 85,
-      status: RideStatus.completed,
+      amountPaid: 85,
+      platformFee: 8.5,
+      riderReceives: 76.5,
+      status: 'completed',
       createdAt: DateTime.now().subtract(const Duration(days: 1)),
       completedAt: DateTime.now().subtract(const Duration(days: 1)),
     ),
     RideEntity(
       id: 'r2',
-      passengerId: 'user1',
+      customerId: 'user1',
       riderId: 'rider2',
       riderName: 'Priya Sharma',
       riderPhone: '+919876543211',
-      riderPhoto:
-          'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100',
-      riderRating: 4.9,
       vehicleNumber: 'KA 02 CD 5678',
       vehicleModel: 'TVS Jupiter',
       pickupAddress: 'Whitefield, Bangalore',
-      pickupLatitude: 12.9698,
-      pickupLongitude: 77.7500,
-      dropAddress: 'MG Road, Bangalore',
-      dropLatitude: 12.9756,
-      dropLongitude: 77.6066,
+      pickupLat: 12.9698,
+      pickupLng: 77.7500,
+      destinationAddress: 'MG Road, Bangalore',
+      destinationLat: 12.9756,
+      destinationLng: 77.6066,
       distance: 12.8,
-      duration: 42,
-      fare: 180,
-      status: RideStatus.completed,
+      amountPaid: 180,
+      platformFee: 18,
+      riderReceives: 162,
+      status: 'completed',
       createdAt: DateTime.now().subtract(const Duration(days: 3)),
       completedAt: DateTime.now().subtract(const Duration(days: 3)),
     ),
@@ -218,7 +214,7 @@ class _HistoryPageState extends State<HistoryPage>
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        ride.status.name.toUpperCase(),
+                        ride.status.toUpperCase(),
                         style: TextStyle(
                           color: _getStatusColor(ride.status),
                           fontSize: 10,
@@ -278,7 +274,7 @@ class _HistoryPageState extends State<HistoryPage>
                           ),
                           const SizedBox(height: 20),
                           Text(
-                            ride.dropAddress,
+                            ride.destinationAddress,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
@@ -314,11 +310,7 @@ class _HistoryPageState extends State<HistoryPage>
                   children: [
                     CircleAvatar(
                       radius: 16,
-                      backgroundImage: NetworkImage(ride.riderPhoto ?? ''),
-                      onBackgroundImageError: (_, __) {},
-                      child: ride.riderPhoto == null
-                          ? const Icon(Icons.person, size: 16)
-                          : null,
+                      child: const Icon(Icons.person, size: 16),
                     ),
                     const SizedBox(width: 8),
                     Column(
@@ -332,7 +324,7 @@ class _HistoryPageState extends State<HistoryPage>
                                   ),
                         ),
                         Text(
-                          '${ride.distance.toStringAsFixed(1)} km • ${ride.duration} min',
+                          '${ride.distance.toStringAsFixed(1)} km',
                           style:
                               Theme.of(context).textTheme.bodySmall?.copyWith(
                                     color: AppColors.textSecondaryLight,
@@ -344,7 +336,7 @@ class _HistoryPageState extends State<HistoryPage>
                   ],
                 ),
                 Text(
-                  '₹${ride.fare.toStringAsFixed(0)}',
+                  '₹${ride.amountPaid.toStringAsFixed(0)}',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppColors.primary,
@@ -536,13 +528,13 @@ class _HistoryPageState extends State<HistoryPage>
     );
   }
 
-  Color _getStatusColor(RideStatus status) {
+  Color _getStatusColor(String status) {
     switch (status) {
-      case RideStatus.completed:
+      case 'completed':
         return AppColors.success;
-      case RideStatus.cancelled:
+      case 'cancelled':
         return AppColors.error;
-      case RideStatus.inProgress:
+      case 'in_progress':
         return AppColors.primary;
       default:
         return AppColors.textSecondaryLight;

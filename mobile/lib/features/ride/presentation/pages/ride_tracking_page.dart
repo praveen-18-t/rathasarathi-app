@@ -26,6 +26,7 @@ class _RideTrackingPageState extends State<RideTrackingPage> {
   String _rideStatus =
       'rider_arriving'; // rider_arriving, in_progress, completed
   String _riderName = 'Rajesh Kumar';
+  // ignore: unused_field
   String _riderPhone = '+91 98765 43210';
   String _vehicleNumber = 'TS 09 AB 1234';
   String _vehicleModel = 'Honda Activa';

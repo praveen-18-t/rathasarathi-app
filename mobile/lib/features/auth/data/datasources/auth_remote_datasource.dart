@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../../core/network/api_client.dart';
-import '../../domain/entities/user_entity.dart';
 import '../models/user_model.dart';
 
 abstract class AuthRemoteDataSource {
@@ -86,8 +85,6 @@ class Completer<T> {
   T? _value;
   Object? _error;
   bool _isCompleted = false;
-  final List<void Function(T)> _callbacks = [];
-  final List<void Function(Object)> _errorCallbacks = [];
 
   Future<T> get future async {
     if (_isCompleted) {

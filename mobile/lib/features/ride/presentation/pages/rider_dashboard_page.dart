@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/ride_bloc.dart';
 import '../bloc/ride_event.dart';
-import '../bloc/ride_state.dart';
 import '../widgets/ride_request_card.dart';
 import '../widgets/earnings_card.dart';
 

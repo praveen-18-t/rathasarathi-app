@@ -14,6 +14,7 @@ import '../../features/rental/presentation/pages/vehicle_detail_page.dart';
 import '../../features/rental/presentation/pages/add_vehicle_page.dart';
 import '../../features/rental/presentation/pages/my_vehicles_page.dart';
 import '../../features/rental/presentation/pages/rental_booking_page.dart';
+import '../../features/rental/domain/entities/vehicle_entity.dart';
 import '../../features/history/presentation/pages/history_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -120,11 +121,11 @@ class AppRouter {
         builder: (context, state) => const MyVehiclesPage(),
       ),
       GoRoute(
-        path: '/rental/book/:vehicleId',
+        path: '/rental/book',
         name: 'rentalBooking',
         builder: (context, state) {
-          final vehicleId = state.pathParameters['vehicleId']!;
-          return RentalBookingPage(vehicleId: vehicleId);
+          final vehicle = state.extra as VehicleEntity;
+          return RentalBookingPage(vehicle: vehicle);
         },
       ),
 
@@ -132,10 +133,7 @@ class AppRouter {
       GoRoute(
         path: '/payment',
         name: 'payment',
-        builder: (context, state) {
-          final paymentData = state.extra as Map<String, dynamic>;
-          return PaymentPage(paymentData: paymentData);
-        },
+        builder: (context, state) => const PaymentPage(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

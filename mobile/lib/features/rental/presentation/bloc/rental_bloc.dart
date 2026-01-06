@@ -1,8 +1,5 @@
-import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../domain/entities/rental_entity.dart';
-import '../../domain/entities/vehicle_entity.dart';
 import '../../domain/repositories/rental_repository.dart';
 import 'rental_event.dart';
 import 'rental_state.dart';
@@ -14,6 +11,7 @@ class RentalBloc extends Bloc<RentalEvent, RentalState> {
       : _rentalRepository = rentalRepository,
         super(RentalInitialState()) {
     on<LoadAvailableVehiclesEvent>(_onLoadAvailableVehicles);
+    on<LoadVehiclesEvent>(_onLoadVehicles);
     on<LoadMyVehiclesEvent>(_onLoadMyVehicles);
     on<LoadVehicleDetailEvent>(_onLoadVehicleDetail);
     on<AddVehicleEvent>(_onAddVehicle);
@@ -26,6 +24,20 @@ class RentalBloc extends Bloc<RentalEvent, RentalState> {
     on<CancelRentalEvent>(_onCancelRental);
     on<FilterVehiclesEvent>(_onFilterVehicles);
     on<SearchVehiclesEvent>(_onSearchVehicles);
+  }
+
+  Future<void> _onLoadVehicles(
+    LoadVehiclesEvent event,
+    Emitter<RentalState> emit,
+  ) async {
+    emit(RentalLoadingState());
+
+    final result = await _rentalRepository.getAvailableVehicles();
+
+    result.fold(
+      (failure) => emit(RentalErrorState(message: failure.message)),
+      (vehicles) => emit(AvailableVehiclesLoadedState(vehicles: vehicles)),
+    );
   }
 
   Future<void> _onLoadAvailableVehicles(

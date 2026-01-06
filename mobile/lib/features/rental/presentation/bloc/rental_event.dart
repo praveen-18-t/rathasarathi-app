@@ -22,6 +22,11 @@ class LoadAvailableVehiclesEvent extends RentalEvent {
   List<Object?> get props => [vehicleType, location];
 }
 
+/// Alias for LoadAvailableVehiclesEvent for simpler usage
+class LoadVehiclesEvent extends RentalEvent {
+  const LoadVehiclesEvent();
+}
+
 class LoadMyVehiclesEvent extends RentalEvent {
   const LoadMyVehiclesEvent();
 }
@@ -158,19 +163,21 @@ class CancelRentalEvent extends RentalEvent {
 
 class FilterVehiclesEvent extends RentalEvent {
   final VehicleType? vehicleType;
+  final String? type;
   final double? minPrice;
   final double? maxPrice;
   final String? location;
 
   const FilterVehiclesEvent({
     this.vehicleType,
+    this.type,
     this.minPrice,
     this.maxPrice,
     this.location,
   });
 
   @override
-  List<Object?> get props => [vehicleType, minPrice, maxPrice, location];
+  List<Object?> get props => [vehicleType, type, minPrice, maxPrice, location];
 }
 
 class SearchVehiclesEvent extends RentalEvent {

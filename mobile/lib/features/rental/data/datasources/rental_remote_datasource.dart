@@ -69,6 +69,7 @@ abstract class RentalRemoteDataSource {
 }
 
 class RentalRemoteDataSourceImpl implements RentalRemoteDataSource {
+  // ignore: unused_field
   final ApiClient _apiClient;
 
   RentalRemoteDataSourceImpl({required ApiClient apiClient})

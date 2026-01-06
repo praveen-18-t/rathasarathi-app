@@ -22,6 +22,7 @@ import '../../features/rental/data/repositories/rental_repository_impl.dart';
 import '../../features/rental/domain/repositories/rental_repository.dart';
 import '../../features/rental/presentation/bloc/rental_bloc.dart';
 import '../../features/payment/data/datasources/payment_remote_datasource.dart';
+import '../../features/payment/data/datasources/payment_remote_datasource_impl.dart';
 import '../../features/payment/data/repositories/payment_repository_impl.dart';
 import '../../features/payment/domain/repositories/payment_repository.dart';
 
